@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/theme/ThemeProvider";
+import { MotionProvider } from "./components/motion/MotionProvider";
+import { ScrollProgress } from "./components/motion/ScrollProgress";
+import { CustomCursor } from "./components/motion/CustomCursor";
+import { BootSequence } from "./components/boot/BootSequence";
+import { bootInitScript } from "./components/boot/bootInitScript";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -100,9 +105,17 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootInitScript }} />
       </head>
       <body className="min-h-screen bg-background text-foreground">
-        <ThemeProvider>{children}</ThemeProvider>
+        <BootSequence />
+        <ThemeProvider>
+          <MotionProvider>
+            <ScrollProgress />
+            <CustomCursor />
+            {children}
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

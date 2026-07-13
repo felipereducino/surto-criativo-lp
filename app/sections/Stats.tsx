@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView } from "motion/react";
+import { VIEWPORT } from "../components/motion/variants";
 
 type Stat = {
   value: number;
@@ -63,23 +65,9 @@ function StatCard({ stat, active }: { stat: Stat; active: boolean }) {
 
 export function Stats() {
   const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setActive(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  // Padroniza o gatilho com o restante do site (mesmo VIEWPORT do Reveal),
+  // mantendo o count-up rAF ease-out abaixo.
+  const active = useInView(ref, VIEWPORT);
 
   return (
     <section className="relative border-y border-border/60 bg-surface/30">

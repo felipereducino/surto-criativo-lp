@@ -1,6 +1,9 @@
 import { Badge } from "../components/ui/Badge";
 import { GlassCard } from "../components/ui/GlassCard";
 import { SectionShell } from "../components/ui/SectionShell";
+import { Reveal } from "../components/motion/Reveal";
+import { RevealItem } from "../components/motion/RevealItem";
+import { Scramble } from "../components/motion/Scramble";
 
 type IconName = "discovery" | "engineering" | "cloud" | "data" | "ai" | "architecture";
 
@@ -107,30 +110,45 @@ const SERVICES: { icon: IconName; accent: string; title: string; desc: string }[
 export function Services() {
   return (
     <SectionShell id="servicos" background="grid" className="py-24 sm:py-32" topBorder>
-      <div className="mx-auto max-w-2xl text-center">
-        <Badge>O que fazemos</Badge>
-        <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          Um time completo de engenharia, do discovery à escala
-        </h2>
-        <p className="mt-4 text-lg text-secondary">
-          Cobrimos todo o ciclo de vida do produto digital com times multidisciplinares.
-        </p>
-      </div>
+      <Reveal className="mx-auto max-w-2xl text-center" stagger={0.08}>
+        <RevealItem>
+          <Badge>
+            <Scramble text="O que fazemos" />
+          </Badge>
+        </RevealItem>
+        <RevealItem as="div">
+          <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            <Scramble text="Um time completo de engenharia, do discovery à escala" />
+          </h2>
+        </RevealItem>
+        <RevealItem as="div">
+          <p className="mt-4 text-lg text-secondary">
+            Cobrimos todo o ciclo de vida do produto digital com times multidisciplinares.
+          </p>
+        </RevealItem>
+      </Reveal>
 
-      <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal
+        as="div"
+        stagger={0.08}
+        delay={0.05}
+        className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      >
         {SERVICES.map((service) => (
-          <GlassCard key={service.title} interactive className="p-7">
-            <div
-              className="border-gradient bg-gradient-brand-soft flex h-12 w-12 items-center justify-center rounded-xl"
-              style={{ color: service.accent }}
-            >
-              <Icon name={service.icon} />
-            </div>
-            <h3 className="mt-6 text-lg font-semibold tracking-tight">{service.title}</h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-secondary">{service.desc}</p>
-          </GlassCard>
+          <RevealItem key={service.title} variant="fadeUp">
+            <GlassCard tilt interactive cursorLabel="ver" className="h-full p-7">
+              <div
+                className="border-gradient bg-gradient-brand-soft flex h-12 w-12 items-center justify-center rounded-xl"
+                style={{ color: service.accent }}
+              >
+                <Icon name={service.icon} />
+              </div>
+              <h3 className="mt-6 text-lg font-semibold tracking-tight">{service.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-secondary">{service.desc}</p>
+            </GlassCard>
+          </RevealItem>
         ))}
-      </div>
+      </Reveal>
     </SectionShell>
   );
 }

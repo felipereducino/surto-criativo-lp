@@ -141,6 +141,14 @@ body {
   border-radius: 4px;
 }
 
+/* Cursor custom: esconde o nativo só quando a classe é setada por JS
+   (ponteiro fino, sem reduced-motion). Sem a classe, o nativo é preservado. */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button {
+  cursor: none;
+}
+
 /* ============================================================
    Brand utilities
    ============================================================ */
@@ -282,6 +290,36 @@ body {
 
 .animate-gradient-text {
   animation: gradient-text-pan 6s linear infinite;
+}
+
+/* ============================================================
+   Boot sequence overlay
+   Visibilidade decidida por atributo+CSS antes do paint (anti-FOUC).
+   ============================================================ */
+
+#boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 620ms ease;
+}
+html[data-boot="pending"] #boot-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+.boot-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--foreground) 4%, transparent) 0px,
+    color-mix(in srgb, var(--foreground) 4%, transparent) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 /* ============================================================

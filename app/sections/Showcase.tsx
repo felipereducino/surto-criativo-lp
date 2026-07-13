@@ -1,5 +1,7 @@
 import { Badge } from "../components/ui/Badge";
 import { SurrealBackground } from "../components/backgrounds/SurrealBackground";
+import { Reveal } from "../components/motion/Reveal";
+import { Scramble } from "../components/motion/Scramble";
 
 export function Showcase() {
   return (
@@ -7,19 +9,26 @@ export function Showcase() {
       <SurrealBackground />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <Badge>Projetos</Badge>
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Badge>
+            <Scramble text="Projetos" />
+          </Badge>
           <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            Software feito para <span className="text-gradient">crescer</span>.
+            <Scramble text="Software feito para " />
+            <span className="text-gradient">crescer</span>.
           </h2>
           <p className="mt-4 text-lg text-secondary">
             Cada produto que entregamos nasce pensado para performance, resiliência e escala.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mx-auto mt-14 max-w-5xl">
+        <Reveal variant="scaleIn" className="mx-auto mt-14 max-w-5xl">
           <div className="glass glow-brand relative overflow-hidden rounded-3xl border-gradient p-2 sm:p-3">
-            <div className="relative overflow-hidden rounded-2xl bg-[#09090b]">
+            <div
+              className="relative overflow-hidden rounded-2xl bg-[#09090b]"
+              data-cursor="hover"
+              data-cursor-label="assistir"
+            >
               <video
                 autoPlay
                 muted
@@ -33,7 +42,7 @@ export function Showcase() {
               </video>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

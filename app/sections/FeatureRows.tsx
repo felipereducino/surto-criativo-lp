@@ -1,8 +1,16 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Badge } from "../components/ui/Badge";
 import { GridBackground } from "../components/backgrounds/GridBackground";
 import { NodesBackground } from "../components/backgrounds/NodesBackground";
 import { BlurGradientBackground } from "../components/backgrounds/BlurGradientBackground";
+import { Reveal } from "../components/motion/Reveal";
+import { RevealItem } from "../components/motion/RevealItem";
+import { Parallax } from "../components/motion/Parallax";
+import { Scramble } from "../components/motion/Scramble";
+import { CloudArchitectureDiagram } from "../components/architecture/CloudArchitectureDiagram";
+import { CommitToDeployTerminal } from "../components/terminal/CommitToDeployTerminal";
+import { LiveObservabilityDashboard } from "../components/dashboard/LiveObservabilityDashboard";
 
 type BgType = "grid" | "nodes" | "blur";
 
@@ -20,7 +28,9 @@ function Check() {
 }
 
 type RowData = {
-  image: string;
+  /** Mídia ao vivo plugável — quando presente, substitui a imagem estática. */
+  media?: ReactNode;
+  image?: string;
   alt: string;
   eyebrow: string;
   titleLead: string;
@@ -34,8 +44,8 @@ type RowData = {
 
 const ROWS: RowData[] = [
   {
-    image: "/banner-1.webp",
-    alt: "Diagrama isométrico de arquitetura em nuvem e microsserviços",
+    media: <CloudArchitectureDiagram />,
+    alt: "Diagrama interativo de arquitetura em nuvem e microsserviços",
     eyebrow: "Cloud & Microsserviços",
     titleLead: "Arquiteturas que escalam sob",
     titleAccent: "demanda",
@@ -50,8 +60,8 @@ const ROWS: RowData[] = [
     topBorder: true,
   },
   {
-    image: "/banner-2.webp",
-    alt: "Ilustração de pipeline de integração e entrega contínua",
+    media: <CommitToDeployTerminal />,
+    alt: "Terminal mostrando pipeline de integração e entrega contínua ao vivo",
     eyebrow: "Pipelines & Entrega Contínua",
     titleLead: "Do commit ao deploy em",
     titleAccent: "minutos",
@@ -66,8 +76,8 @@ const ROWS: RowData[] = [
     topBorder: true,
   },
   {
-    image: "/banner-3.webp",
-    alt: "Painel de dashboards e observabilidade com gráficos",
+    media: <LiveObservabilityDashboard />,
+    alt: "Painel de observabilidade ao vivo com métricas e gráficos",
     eyebrow: "Dashboards & Observabilidade",
     titleLead: "Enxergue o produto em",
     titleAccent: "tempo real",
@@ -84,6 +94,19 @@ const ROWS: RowData[] = [
 ];
 
 function FeatureRow(row: RowData) {
+  const media = row.media ?? (
+    <div className="glass glow-brand overflow-hidden rounded-2xl border-gradient">
+      <Image
+        src={row.image ?? ""}
+        alt={row.alt}
+        width={1672}
+        height={940}
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        className="h-auto w-full"
+      />
+    </div>
+  );
+
   return (
     <div
       className={`relative isolate overflow-hidden ${
@@ -95,34 +118,37 @@ function FeatureRow(row: RowData) {
       {row.background === "grid" && <GridBackground className="opacity-60" />}
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
-        <div className={row.reverse ? "lg:order-2" : ""}>
-          <div className="glass glow-brand overflow-hidden rounded-2xl border-gradient">
-            <Image
-              src={row.image}
-              alt={row.alt}
-              width={1672}
-              height={940}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="h-auto w-full"
-            />
-          </div>
-        </div>
+        <Parallax
+          speed={row.reverse ? -0.1 : 0.1}
+          className={row.reverse ? "lg:order-2" : ""}
+        >
+          {media}
+        </Parallax>
 
-        <div className={row.reverse ? "lg:order-1" : ""}>
-          <Badge>{row.eyebrow}</Badge>
-          <h3 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
-            {row.titleLead} <span className="text-gradient">{row.titleAccent}</span>
-          </h3>
-          <p className="mt-4 text-lg leading-relaxed text-secondary">{row.desc}</p>
-          <ul className="mt-7 space-y-3.5">
+        <Reveal as="div" stagger={0.08} className={row.reverse ? "lg:order-1" : ""}>
+          <RevealItem>
+            <Badge>
+              <Scramble text={row.eyebrow} />
+            </Badge>
+          </RevealItem>
+          <RevealItem as="div">
+            <h3 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+              <Scramble text={`${row.titleLead} `} />
+              <span className="text-gradient">{row.titleAccent}</span>
+            </h3>
+          </RevealItem>
+          <RevealItem as="div">
+            <p className="mt-4 text-lg leading-relaxed text-secondary">{row.desc}</p>
+          </RevealItem>
+          <RevealItem as="ul" className="mt-7 space-y-3.5">
             {row.bullets.map((bullet) => (
               <li key={bullet} className="flex gap-3 text-[15px] text-secondary">
                 <Check />
                 {bullet}
               </li>
             ))}
-          </ul>
-        </div>
+          </RevealItem>
+        </Reveal>
       </div>
     </div>
   );
@@ -132,7 +158,7 @@ export function FeatureRows() {
   return (
     <section aria-label="Capacidades técnicas">
       {ROWS.map((row) => (
-        <FeatureRow key={row.image} {...row} />
+        <FeatureRow key={row.eyebrow} {...row} />
       ))}
     </section>
   );

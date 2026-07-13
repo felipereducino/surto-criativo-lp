@@ -1,6 +1,7 @@
 import { Nav } from "./sections/Nav";
 import { Hero } from "./sections/Hero";
 import { Stats } from "./sections/Stats";
+import { TechMarquee } from "./sections/TechMarquee";
 import { Services } from "./sections/Services";
 import { Showcase } from "./sections/Showcase";
 import { FeatureRows } from "./sections/FeatureRows";
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <Hero />
         <Stats />
+        <TechMarquee />
         <Services />
         <Showcase />
         <FeatureRows />

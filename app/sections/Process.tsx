@@ -1,5 +1,9 @@
 import { Badge } from "../components/ui/Badge";
 import { SectionShell } from "../components/ui/SectionShell";
+import { Reveal } from "../components/motion/Reveal";
+import { RevealItem } from "../components/motion/RevealItem";
+import { Scramble } from "../components/motion/Scramble";
+import { ProcessRail } from "./ProcessRail";
 
 const STEPS = [
   {
@@ -27,32 +31,35 @@ const STEPS = [
 export function Process() {
   return (
     <SectionShell id="processo" background="nodes" className="py-24 sm:py-32" topBorder>
-      <div className="mx-auto max-w-2xl text-center">
-        <Badge>Como trabalhamos</Badge>
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <Badge>
+          <Scramble text="Como trabalhamos" />
+        </Badge>
         <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          Um processo desenhado para reduzir risco e acelerar entrega
+          <Scramble text="Um processo desenhado para reduzir risco e acelerar entrega" />
         </h2>
         <p className="mt-4 text-lg text-secondary">
           Da primeira conversa até a escala, cada etapa conectada à anterior.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="relative mt-16">
-        {/* trilho conectando os nós (desktop) */}
-        <div className="absolute inset-x-8 top-7 hidden h-px bg-gradient-brand opacity-40 lg:block" />
-
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <ProcessRail>
+        <Reveal
+          as="div"
+          stagger={0.12}
+          className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+        >
           {STEPS.map((step) => (
-            <div key={step.num} className="relative">
+            <RevealItem key={step.num} className="relative">
               <div className="glow-brand border-gradient flex h-14 w-14 items-center justify-center rounded-full bg-surface font-mono text-sm font-medium">
                 {step.num}
               </div>
               <h3 className="mt-6 text-lg font-semibold tracking-tight">{step.title}</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-secondary">{step.desc}</p>
-            </div>
+            </RevealItem>
           ))}
-        </div>
-      </div>
+        </Reveal>
+      </ProcessRail>
     </SectionShell>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "../components/ui/Logo";
 import { Button } from "../components/ui/Button";
 import { ThemeToggle } from "../components/theme/ThemeToggle";
+import { useActiveSection } from "../hooks/useActiveSection";
 
 const LINKS = [
   { label: "Serviços", href: "#servicos" },
@@ -12,9 +13,13 @@ const LINKS = [
   { label: "Contato", href: "#contato" },
 ];
 
+// Todas as seções observadas (inclui o Hero para "nenhum ativo" no topo).
+const SECTION_IDS = ["inicio", ...LINKS.map((l) => l.href.slice(1))];
+
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -37,15 +42,27 @@ export function Nav() {
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-secondary transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) => {
+            const isActive = link.href === `#${active}`;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative text-sm transition-colors ${
+                  isActive ? "text-foreground" : "text-secondary hover:text-foreground"
+                }`}
+              >
+                {link.label}
+                <span
+                  aria-hidden
+                  className={`bg-gradient-brand absolute -bottom-1.5 left-0 h-px w-full origin-left transition-transform duration-300 ${
+                    isActive ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -72,16 +89,22 @@ export function Nav() {
       {open && (
         <div className="border-t border-border/60 bg-background/95 px-6 py-4 backdrop-blur-xl md:hidden">
           <div className="flex flex-col gap-1">
-            {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
+            {LINKS.map((link) => {
+              const isActive = link.href === `#${active}`;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-surface-hover hover:text-foreground ${
+                    isActive ? "bg-surface-hover text-foreground" : "text-secondary"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <div className="mt-2">
               <Button href="#contato" variant="primary" size="md" className="w-full" onClick={() => setOpen(false)}>
                 Fale conosco
