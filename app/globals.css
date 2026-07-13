@@ -1,26 +1,303 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Surto Criativo — Design System
+   Dark é o tema padrão/identidade. Light via [data-theme="light"].
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  --background: #09090b;
+  --surface: #111217;
+  --surface-hover: #1c1e26;
+  --elevated: #191b22;
+  --border: #2a2d36;
+  --border-strong: #3a3e49;
+  --foreground: #ffffff;
+  --secondary: #c8cdd5;
+  --muted: #8a919e;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #fafbfc;
+  --surface: #ffffff;
+  --surface-hover: #f3f4f6;
+  --elevated: #ffffff;
+  --border: #e4e7ec;
+  --border-strong: #d1d5db;
+  --foreground: #111827;
+  --secondary: #4b5563;
+  --muted: #6b7280;
+
+  color-scheme: light;
+}
+
+/* Accent stops — identical across both themes */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --accent-cyan: #00e8c3;
+  --accent-sky: #27d7f9;
+  --accent-blue: #5389ff;
+  --accent-violet: #7b61ff;
+  --accent-purple: #c55bff;
+  --accent-pink: #ff5fc7;
+  --accent-orange: #ff8a4d;
+  --accent-yellow: #ffd84a;
+
+  --gradient-brand: linear-gradient(
+    90deg,
+    #00e8c3 0%,
+    #27d7f9 18%,
+    #5389ff 34%,
+    #7b61ff 48%,
+    #c55bff 60%,
+    #ff5fc7 72%,
+    #ff8a4d 86%,
+    #ffd84a 100%
+  );
 }
 
 @theme inline {
+  /* Semantic colors — resolve to the CSS vars above so they flip with [data-theme] */
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+
+  /* Accents — exposed as utilities (text-cyan, bg-violet, border-orange, …) */
+  --color-cyan: var(--accent-cyan);
+  --color-sky: var(--accent-sky);
+  --color-blue: var(--accent-blue);
+  --color-violet: var(--accent-violet);
+  --color-purple: var(--accent-purple);
+  --color-pink: var(--accent-pink);
+  --color-orange: var(--accent-orange);
+  --color-yellow: var(--accent-yellow);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 5s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-gradient-drift: gradient-drift 14s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   Base
+   ============================================================ */
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-violet) 40%, transparent);
+  color: var(--foreground);
+}
+
+/* Themed scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 3px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Brand utilities
+   ============================================================ */
+
+.text-gradient {
+  background: var(--gradient-brand);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+.bg-gradient-brand-soft {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-cyan) 16%, transparent),
+    color-mix(in srgb, var(--accent-violet) 16%, transparent),
+    color-mix(in srgb, var(--accent-orange) 16%, transparent)
+  );
+}
+
+/* Gradient border via mask compositing (works on any radius) */
+.border-gradient {
+  position: relative;
+  isolation: isolate;
+}
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-brand);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Colored glows */
+.glow-cyan {
+  box-shadow: 0 0 80px -18px color-mix(in srgb, var(--accent-cyan) 70%, transparent);
+}
+.glow-violet {
+  box-shadow: 0 0 90px -18px color-mix(in srgb, var(--accent-violet) 70%, transparent);
+}
+.glow-orange {
+  box-shadow: 0 0 80px -18px color-mix(in srgb, var(--accent-orange) 65%, transparent);
+}
+.glow-brand {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-violet) 22%, transparent),
+    0 24px 80px -28px color-mix(in srgb, var(--accent-violet) 60%, transparent),
+    0 8px 40px -20px color-mix(in srgb, var(--accent-cyan) 45%, transparent);
+}
+
+/* Glass surface */
+.glass {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+}
+
+/* Subtle grain overlay helper */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gradient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-5%, 5%, 0) scale(0.96);
+  }
+}
+
+@keyframes gradient-text-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-gradient-text {
+  animation: gradient-text-pan 6s linear infinite;
+}
+
+/* ============================================================
+   Reduced motion — freeze everything
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

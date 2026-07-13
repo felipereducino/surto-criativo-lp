@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Surto Criativo — Intro</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      body {
+        font-family: "Helvetica Neue", "Inter", -apple-system, Arial, sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+
+      /* Full-bleed background lives on a child, never on the root itself. */
+      #bg {
+        position: absolute;
+        inset: 0;
+        background: #09090b;
+        overflow: hidden;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      #glow-cyan {
+        width: 900px;
+        height: 900px;
+        left: -160px;
+        top: -220px;
+        background: radial-gradient(circle, rgba(0, 232, 195, 0.55), transparent 68%);
+      }
+      #glow-violet {
+        width: 1000px;
+        height: 1000px;
+        right: -220px;
+        top: -180px;
+        background: radial-gradient(circle, rgba(123, 97, 255, 0.5), transparent 68%);
+      }
+      #glow-orange {
+        width: 820px;
+        height: 820px;
+        left: 50%;
+        bottom: -320px;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, rgba(255, 138, 77, 0.4), transparent 68%);
+      }
+
+      /* Subtle technical grid overlay */
+      #grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+        -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+      }
+
+      #content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+      }
+
+      #eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+        font-size: 26px;
+        font-weight: 500;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        color: #8a919e;
+        opacity: 0;
+        padding-left: 0.42em;
+      }
+      #eyebrow .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #00e8c3, #7b61ff);
+      }
+
+      #wordmark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .line {
+        overflow: hidden;
+        padding: 0 8px 14px;
+      }
+      .word {
+        display: block;
+        font-weight: 800;
+        font-size: 232px;
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        will-change: transform;
+        background: linear-gradient(
+          90deg,
+          #00e8c3 0%,
+          #27d7f9 18%,
+          #5389ff 34%,
+          #7b61ff 48%,
+          #c55bff 60%,
+          #ff5fc7 72%,
+          #ff8a4d 86%,
+          #ffd84a 100%
+        );
+        background-size: 220% 100%;
+        background-position: 0% 50%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      #bar {
+        width: 620px;
+        height: 5px;
+        border-radius: 999px;
+        transform: scaleX(0);
+        transform-origin: left center;
+        background: linear-gradient(
+          90deg,
+          #00e8c3,
+          #27d7f9,
+          #5389ff,
+          #7b61ff,
+          #c55bff,
+          #ff5fc7,
+          #ff8a4d,
+          #ffd84a
+        );
+      }
+
+      #tagline {
+        font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+        font-size: 34px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #c8cdd5;
+        opacity: 0;
+        padding-left: 0.28em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="scene" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div id="bg">
+          <div id="glow-cyan" class="glow" data-layout-allow-overflow></div>
+          <div id="glow-violet" class="glow" data-layout-allow-overflow></div>
+          <div id="glow-orange" class="glow" data-layout-allow-overflow></div>
+          <div id="grid"></div>
+        </div>
+
+        <div id="content">
+          <div id="eyebrow"><span class="dot"></span>Engenharia de software</div>
+          <div id="wordmark">
+            <div class="line">
+              <span class="word" id="word-surto" data-layout-allow-overflow>Surto</span>
+            </div>
+            <div class="line">
+              <span class="word" id="word-criativo" data-layout-allow-overflow>Criativo</span>
+            </div>
+          </div>
+          <div id="bar"></div>
+          <div id="tagline">Software de alto impacto</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+      // Background glows bloom in and drift gently across the whole piece.
+      tl.to(
+        ["#glow-cyan", "#glow-violet", "#glow-orange"],
+        { opacity: 1, duration: 1.2, stagger: 0.12, ease: "power2.out" },
+        0
+      );
+      tl.fromTo("#glow-cyan", { x: -40, y: -20 }, { x: 40, y: 30, duration: 5, ease: "sine.inOut" }, 0);
+      tl.fromTo("#glow-violet", { x: 40, y: -10 }, { x: -30, y: 40, duration: 5, ease: "sine.inOut" }, 0);
+      tl.to("#grid", { opacity: 1, duration: 1.4, ease: "power2.out" }, 0.2);
+
+      // Eyebrow.
+      tl.fromTo("#eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.15);
+
+      // Kinetic wordmark — each word masked-reveals from below with a slight overshoot scale.
+      tl.fromTo(
+        "#word-surto",
+        { yPercent: 118 },
+        { yPercent: 0, duration: 0.9, ease: "power4.out" },
+        0.35
+      );
+      tl.fromTo(
+        "#word-criativo",
+        { yPercent: 118 },
+        { yPercent: 0, duration: 0.9, ease: "power4.out" },
+        0.55
+      );
+
+      // Brand gradient sweeps continuously across the wordmark.
+      tl.fromTo(
+        ".word",
+        { backgroundPositionX: "0%" },
+        { backgroundPositionX: "120%", duration: 5, ease: "none" },
+        0
+      );
+
+      // Gradient bar draws in, then the tagline settles.
+      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 1.15);
+      tl.fromTo("#tagline", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7 }, 1.35);
+
+      // Gentle push-in on the whole composition for life.
+      tl.fromTo("#content", { scale: 1.04 }, { scale: 1, duration: 5, ease: "power1.out" }, 0);
+
+      // Fade the content out at the tail so the <video loop> seam is seamless.
+      tl.to("#content", { opacity: 0, duration: 0.5, ease: "power2.in" }, 4.5);
+      tl.to(".glow", { opacity: 0, duration: 0.5, ease: "power2.in" }, 4.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
