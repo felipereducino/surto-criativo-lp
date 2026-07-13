@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { GridBackground } from "../backgrounds/GridBackground";
-import { NodesBackground } from "../backgrounds/NodesBackground";
+import { SurrealBackground } from "../backgrounds/SurrealBackground";
 import { BlurGradientBackground } from "../backgrounds/BlurGradientBackground";
 
 type BgType = "grid" | "nodes" | "blur" | "none";
@@ -28,7 +28,7 @@ export function SectionShell({
       } ${className}`}
     >
       {background === "grid" && <GridBackground />}
-      {background === "nodes" && <NodesBackground />}
+      {background === "nodes" && <SurrealBackground />}
       {background === "blur" && <BlurGradientBackground />}
       <div
         className={`relative z-10 mx-auto w-full max-w-7xl px-6 ${containerClassName}`}

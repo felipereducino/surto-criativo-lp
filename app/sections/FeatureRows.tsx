@@ -46,7 +46,7 @@ const ROWS: RowData[] = [
       "Auto-scaling e alta disponibilidade",
     ],
     reverse: false,
-    background: "nodes",
+    background: "grid",
     topBorder: true,
   },
   {
@@ -62,7 +62,7 @@ const ROWS: RowData[] = [
       "Rollbacks seguros e deploys sem downtime",
     ],
     reverse: true,
-    background: "blur",
+    background: "grid",
     topBorder: true,
   },
   {

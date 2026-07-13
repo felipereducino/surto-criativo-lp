@@ -1,12 +1,10 @@
 import { Badge } from "../components/ui/Badge";
-import { BlurGradientBackground } from "../components/backgrounds/BlurGradientBackground";
-import { NodesBackground } from "../components/backgrounds/NodesBackground";
+import { SurrealBackground } from "../components/backgrounds/SurrealBackground";
 
 export function Showcase() {
   return (
     <section id="showcase" className="relative isolate overflow-hidden py-24 sm:py-32">
-      <BlurGradientBackground intensity={1.4} />
-      <NodesBackground className="opacity-70" density={0.9} />
+      <SurrealBackground />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">

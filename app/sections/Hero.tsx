@@ -1,8 +1,6 @@
-import Image from "next/image";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { GradientFlowCanvas } from "../components/webgpu/GradientFlowCanvas";
-import { GridBackground } from "../components/backgrounds/GridBackground";
 
 export function Hero() {
   return (
@@ -12,7 +10,6 @@ export function Hero() {
     >
       {/* Fundo WebGPU (fluxo de gradiente) + grid técnico sutil */}
       <GradientFlowCanvas intensity={1} />
-      <GridBackground className="opacity-40" />
       {/* scrim no topo para legibilidade do nav sobre o fluxo de gradiente */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background/85 via-background/25 to-transparent" />
       {/* fade para o fundo da página */}
@@ -47,31 +44,21 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Coluna da imagem (LCP-friendly, estática) */}
+        {/* Coluna do vídeo — fluxo do processo (HyperFrames). O poster garante o
+            primeiro paint (LCP) antes do vídeo carregar. */}
         <div className="relative">
           <div className="glass glow-brand relative overflow-hidden rounded-3xl border-gradient animate-float-slow">
-            <Image
-              src="/hero.webp"
-              alt="Ilustração isométrica de arquitetura de software da Surto Criativo"
-              width={1672}
-              height={941}
-              priority
-              sizes="(max-width: 1024px) 100vw, 48vw"
-              className="h-auto w-full"
-            />
-          </div>
-
-          {/* chips flutuantes decorativos */}
-          <div className="glass absolute -left-4 top-8 hidden items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-secondary shadow-lg animate-float sm:flex">
-            <span className="h-2 w-2 rounded-full bg-cyan" />
-            99.98% uptime
-          </div>
-          <div
-            className="glass absolute -right-3 bottom-10 hidden items-center gap-2 rounded-full px-3 py-2 font-mono text-xs text-secondary shadow-lg animate-float sm:flex"
-            style={{ animationDelay: "-2.5s" }}
-          >
-            <span className="h-2 w-2 rounded-full bg-violet" />
-            CI/CD
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/hero-flow-poster.jpg"
+              className="aspect-video h-auto w-full"
+            >
+              <source src="/hero-flow.webm" type="video/webm" />
+              <source src="/hero-flow.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>

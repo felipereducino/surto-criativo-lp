@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Surto Criativo — Fluxo do processo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      body {
+        font-family: "Helvetica Neue", "Inter", -apple-system, Arial, sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+
+      /* Full-bleed background lives on a child, never on the root itself. */
+      #bg {
+        position: absolute;
+        inset: 0;
+        background: #09090b;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(130px);
+        will-change: transform;
+      }
+      #glow-cyan {
+        width: 820px;
+        height: 820px;
+        left: -180px;
+        top: -220px;
+        background: radial-gradient(circle, rgba(0, 232, 195, 0.4), transparent 68%);
+      }
+      #glow-violet {
+        width: 960px;
+        height: 960px;
+        right: -240px;
+        top: -200px;
+        background: radial-gradient(circle, rgba(123, 97, 255, 0.42), transparent 68%);
+      }
+      #glow-orange {
+        width: 760px;
+        height: 760px;
+        left: 50%;
+        bottom: -320px;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, rgba(255, 138, 77, 0.3), transparent 68%);
+      }
+
+      /* Subtle technical grid overlay */
+      #grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 78%);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 78%);
+      }
+
+      /* Connecting rail + energy pulse (behind the cards). */
+      #trail {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      .rail {
+        fill: none;
+        stroke: url(#railGrad);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        opacity: 0.42;
+      }
+      .pulse {
+        fill: none;
+        stroke-linecap: round;
+        stroke-dasharray: 70 930;
+      }
+      .pulse-glow {
+        stroke: #7b61ff;
+        stroke-width: 13;
+        opacity: 0.5;
+        filter: url(#softGlow);
+      }
+      .pulse-core {
+        stroke: #eafcff;
+        stroke-width: 3.5;
+        opacity: 0.95;
+      }
+
+      /* Cards */
+      #cards {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+      .card {
+        position: absolute;
+        width: 660px;
+        height: 300px;
+        border-radius: 26px;
+        padding: 1px; /* faixa do gradiente = borda */
+        background: linear-gradient(
+          135deg,
+          rgba(0, 232, 195, 0.55),
+          rgba(83, 137, 255, 0.5) 40%,
+          rgba(197, 91, 255, 0.5) 70%,
+          rgba(255, 138, 77, 0.5)
+        );
+        will-change: transform;
+      }
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 25px;
+        background: linear-gradient(160deg, rgba(20, 21, 27, 0.92), rgba(12, 13, 17, 0.92));
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 40px 44px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      /* activation glow overlay */
+      .glow-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 26px;
+        box-shadow:
+          0 0 0 1px rgba(123, 97, 255, 0.55),
+          0 0 60px -6px rgba(123, 97, 255, 0.85),
+          0 0 34px -8px rgba(0, 232, 195, 0.6);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 62px;
+        height: 62px;
+        border-radius: 16px;
+        padding: 1px;
+        background: linear-gradient(135deg, #00e8c3, #7b61ff 55%, #ff8a4d);
+      }
+      .badge-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        background: #101116;
+        font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .grad-text {
+        background: linear-gradient(
+          90deg,
+          #00e8c3 0%,
+          #27d7f9 18%,
+          #5389ff 34%,
+          #7b61ff 48%,
+          #c55bff 60%,
+          #ff5fc7 72%,
+          #ff8a4d 86%,
+          #ffd84a 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      .card-title {
+        margin-top: 26px;
+        font-size: 33px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+      }
+      .card-desc {
+        margin-top: 12px;
+        font-size: 19px;
+        line-height: 1.46;
+        color: #aeb4be;
+        max-width: 520px;
+      }
+
+      #eyebrow {
+        position: absolute;
+        top: 96px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: #8a919e;
+        padding-left: 0.4em;
+      }
+      #eyebrow .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #00e8c3, #7b61ff);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="scene" class="clip" data-start="0" data-duration="6" data-track-index="1">
+        <div id="bg">
+          <div id="glow-cyan" class="glow" data-layout-allow-overflow></div>
+          <div id="glow-violet" class="glow" data-layout-allow-overflow></div>
+          <div id="glow-orange" class="glow" data-layout-allow-overflow></div>
+          <div id="grid"></div>
+        </div>
+
+        <svg id="trail" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#00e8c3" />
+              <stop offset="0.4" stop-color="#5389ff" />
+              <stop offset="0.7" stop-color="#c55bff" />
+              <stop offset="1" stop-color="#ff8a4d" />
+            </linearGradient>
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="6" />
+            </filter>
+          </defs>
+          <!-- S conectando 01→02→03→04 pelos centros dos cards (atrás deles). -->
+          <path
+            id="rail"
+            class="rail"
+            pathLength="1000"
+            d="M 590 340 L 1330 340 C 1330 540 590 540 590 740 L 1330 740"
+          />
+          <path
+            class="pulse pulse-glow"
+            pathLength="1000"
+            d="M 590 340 L 1330 340 C 1330 540 590 540 590 740 L 1330 740"
+          />
+          <path
+            class="pulse pulse-core"
+            pathLength="1000"
+            d="M 590 340 L 1330 340 C 1330 540 590 540 590 740 L 1330 740"
+          />
+        </svg>
+
+        <div id="cards">
+          <!-- 01 Descoberta (top-left) -->
+          <div class="card" id="c1" style="left: 260px; top: 190px">
+            <div class="glow-ring"></div>
+            <div class="card-inner">
+              <div class="badge"><div class="badge-inner grad-text">01</div></div>
+              <div class="card-title">Descoberta</div>
+              <div class="card-desc">
+                Entendemos o problema, o usuário e o negócio antes da primeira linha de código.
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Design (top-right) -->
+          <div class="card" id="c2" style="left: 1000px; top: 190px">
+            <div class="glow-ring"></div>
+            <div class="card-inner">
+              <div class="badge"><div class="badge-inner grad-text">02</div></div>
+              <div class="card-title">Design</div>
+              <div class="card-desc">
+                Arquitetura, fluxos e protótipos que validam a solução com rapidez e baixo custo.
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 Engenharia (bottom-left) -->
+          <div class="card" id="c3" style="left: 260px; top: 590px">
+            <div class="glow-ring"></div>
+            <div class="card-inner">
+              <div class="badge"><div class="badge-inner grad-text">03</div></div>
+              <div class="card-title">Engenharia</div>
+              <div class="card-desc">
+                Desenvolvimento iterativo, testado e revisado, com entregas contínuas a cada sprint.
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Escala (bottom-right) -->
+          <div class="card" id="c4" style="left: 1000px; top: 590px">
+            <div class="glow-ring"></div>
+            <div class="card-inner">
+              <div class="badge"><div class="badge-inner grad-text">04</div></div>
+              <div class="card-title">Escala</div>
+              <div class="card-desc">
+                Monitoramento, otimização e evolução do produto conforme ele cresce em uso.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="eyebrow"><span class="dot"></span>Do primeiro esboço à escala</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // Fundo: glows da marca com drift suave. yoyo+repeat:1 volta ao ponto de
+      // partida em t=6s → costura de loop perfeita.
+      tl.fromTo(
+        "#glow-cyan",
+        { x: -40, y: -30 },
+        { x: 40, y: 30, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        0
+      );
+      tl.fromTo(
+        "#glow-violet",
+        { x: 40, y: -20 },
+        { x: -40, y: 40, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        0
+      );
+      tl.fromTo(
+        "#glow-orange",
+        { x: 0, y: 30 },
+        { x: 0, y: -30, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        0
+      );
+
+      // Pulso de energia viajando 01→04. pathLength=1000 → um período completo
+      // por travessia; 3 travessias (repeat:2) preenchem exatamente 6s e a
+      // costura é perfeita (offset 0 ≡ -1000).
+      const TRAV = 2.0; // segundos por travessia
+      const TRIPS = 3;
+      tl.fromTo(
+        ".pulse",
+        { strokeDashoffset: 0 },
+        { strokeDashoffset: -1000, duration: TRAV, ease: "none", repeat: TRIPS - 1 },
+        0
+      );
+
+      // Ativação dos cards sincronizada com a passagem do pulso.
+      // P = posição normalizada de cada card ao longo do path.
+      const P = [0, 0.3, 0.7, 1.0];
+      const cards = ["#c1", "#c2", "#c3", "#c4"];
+      for (let k = 0; k < TRIPS; k++) {
+        for (let i = 0; i < 4; i++) {
+          const t = k * TRAV + P[i] * TRAV;
+          // exclui t=6.0 (== início do loop; já coberto pelo flash do c1 em t=0)
+          if (t > 6 - 0.01) continue;
+          tl.fromTo(
+            cards[i],
+            { scale: 1 },
+            { scale: 1.035, duration: 0.16, ease: "power2.out", transformOrigin: "50% 50%" },
+            t
+          );
+          tl.to(cards[i], { scale: 1, duration: 0.36, ease: "power2.in" }, t + 0.16);
+          tl.fromTo(
+            cards[i] + " .glow-ring",
+            { opacity: 0 },
+            { opacity: 1, duration: 0.16, ease: "power2.out" },
+            t
+          );
+          tl.to(cards[i] + " .glow-ring", { opacity: 0, duration: 0.36, ease: "power2.in" }, t + 0.16);
+        }
+      }
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

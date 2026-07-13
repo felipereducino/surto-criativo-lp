@@ -13,7 +13,8 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-brand text-[#09090b] font-semibold shadow-[0_10px_40px_-12px_rgba(123,97,255,0.7)] hover:shadow-[0_16px_50px_-10px_rgba(123,97,255,0.85)] hover:-translate-y-0.5",
+    "bg-violet text-white font-semibold shadow-[0_10px_30px_-12px_rgba(123,97,255,0.65)] " +
+    "hover:brightness-95 hover:shadow-[0_16px_44px_-12px_rgba(123,97,255,0.9)] hover:-translate-y-0.5",
   secondary:
     "border border-border bg-surface/40 text-foreground backdrop-blur hover:bg-surface-hover hover:border-border-strong",
 };
